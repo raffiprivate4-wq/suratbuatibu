@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#2b171b" />
+  <title>Selamat Hari Ibu — Surat Resmi Dari Raffi</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --burgundy-deep: #241115;
+      --burgundy: #3b1c22;
+      --rose-gold: #d99b9b;
+      --champagne: #e6c68b;
+      --gold-deep: #b88b4a;
+      --cream: #fbf5ec;
+      --cream-warm: #f3e6d6;
+      --ink: #342121;
+      --ink-soft: #6b4e4b;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: "Plus Jakarta Sans", sans-serif;
+      color: var(--cream);
+      background:
+        radial-gradient(circle at 16% 18%, rgba(217, 155, 155, 0.2), transparent 42%),
+        radial-gradient(circle at 84% 16%, rgba(230, 198, 139, 0.18), transparent 40%),
+        radial-gradient(circle at 50% 90%, rgba(168, 86, 98, 0.24), transparent 48%),
+        linear-gradient(155deg, #1b0c10 0%, #2d141a 48%, #3c1c24 100%);
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: "Instrument Serif", "Playfair Display", Georgia, serif;
+    }
+
+    .font-classic {
+      font-family: "Playfair Display", Georgia, serif;
+    }
+
+    /* Ambient Canvas for Gold Dust & Petals */
+    #ambientCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Glass Storytelling Card */
+    .story-glass {
+      background: rgba(251, 245, 236, 0.94);
+      color: var(--ink);
+      border: 1px solid rgba(230, 198, 139, 0.55);
+      box-shadow:
+        0 30px 75px rgba(10, 3, 5, 0.5),
+        0 8px 24px rgba(230, 198, 139, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Opening Intro Screen (ala LumaBooth) */
+    .intro-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 50;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 50% 34%, rgba(69, 32, 40, 0.94), rgba(23, 10, 14, 0.98));
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1), visibility 0.9s;
+    }
+
+    .intro-overlay.hidden-intro {
+      opacity: 0;
+      transform: scale(1.06);
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    /* Interactive Envelope */
+    .envelope-wrap {
+      position: relative;
+      width: 224px;
+      height: 152px;
+      margin: 0 auto 30px;
+      cursor: pointer;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: drop-shadow(0 24px 36px rgba(0, 0, 0, 0.45));
+    }
+
+    .envelope-wrap:hover {
+      transform: translateY(-7px) scale(1.03);
+    }
+
+    .envelope-body {
+      position: absolute;
+      inset: 0;
+      border-radius: 18px;
+      background: linear-gradient(155deg, #fbf3e8 0%, #ead6c3 100%);
+      border: 1.5px solid rgba(230, 198, 139, 0.72);
+      overflow: hidden;
+    }
+
+    .envelope-letter {
+      position: absolute;
+      left: 16px;
+      right: 16px;
+      bottom: 14px;
+      height: 98px;
+      border-radius: 12px;
+      background: #fffdf9;
+      border: 1px solid rgba(184, 139, 74, 0.4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 2;
+    }
+
+    .envelope-wrap.opening .envelope-letter {
+      transform: translateY(-54px);
+    }
+
+    .envelope-flap {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 86px;
+      background: linear-gradient(180deg, #dfbfa8 0%, #f2e1d2 100%);
+      clip-path: polygon(0 0, 100% 0, 50% 100%);
+      transform-origin: top center;
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 4;
+      border-top-left-radius: 18px;
+      border-top-right-radius: 18px;
+    }
+
+    .envelope-wrap.opening .envelope-flap {
+      transform: rotateX(175deg);
+      z-index: 1;
+    }
+
+    .envelope-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 36%, rgba(232, 208, 190, 0.96) 100%);
+      clip-path: polygon(0 100%, 0 38%, 50% 72%, 100% 38%, 100% 100%);
+      z-index: 3;
+      border-bottom-left-radius: 18px;
+      border-bottom-right-radius: 18px;
+    }
+
+    .wax-seal {
+      position: absolute;
+      left: 50%;
+      top: 72px;
+      transform: translate(-50%, -50%);
+      width: 48px;
+      height: 48px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 30%, #f5dfb0 0%, #c89a50 62%, #8e6426 100%);
+      border: 2px solid rgba(255, 248, 234, 0.85);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.38);
+      display: grid;
+      place-items: center;
+      color: #3a1f16;
+      font-size: 17px;
+      font-weight: 700;
+      z-index: 5;
+      transition: opacity 0.35s ease, transform 0.45s ease;
+    }
+
+    .envelope-wrap.opening .wax-seal {
+      opacity: 0;
+      transform: translate(-50%, -50%) scale(0.7);
+    }
+
+    .intro-loader {
+      width: 200px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(230, 198, 139, 0.22);
+      overflow: hidden;
+      margin: 20px auto 0;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.35s ease, transform 0.35s ease;
+    }
+
+    .intro-loader.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .intro-loader-bar {
+      width: 0%;
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--rose-gold), var(--champagne));
+      transition: width 1.15s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Slide Transitions */
+    .slide-enter {
+      animation: slideFadeUp 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes slideFadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.985);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+    }
+
+    .stagger-1 { animation: lineReveal 0.6s cubic-bezier(0.22, 1, 0.36, 1) 0.05s both; }
+    .stagger-2 { animation: lineReveal 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.16s both; }
+    .stagger-3 { animation: lineReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.28s both; }
+    .stagger-4 { animation: lineReveal 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.4s both; }
+
+    @keyframes lineReveal {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .progress-dot {
+      height: 6px;
+      width: 8px;
+      border-radius: 999px;
+      background: rgba(107, 78, 75, 0.22);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-dot.active {
+      width: 30px;
+      background: linear-gradient(90deg, #9c4f5c, #c9a059);
+    }
+
+    .progress-dot.done {
+      background: rgba(184, 139, 74, 0.55);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #f0d7a2 0%, #cfa159 55%, #b5833e 100%);
+      color: #241315;
+      box-shadow: 0 12px 28px rgba(181, 131, 62, 0.32);
+      transition: transform 0.25s ease, box-shadow 0.25s ease, filter 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 34px rgba(181, 131, 62, 0.4);
+      filter: brightness(1.04);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.98);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #5e2732 0%, #3d1820 100%);
+      color: #fbf5ec;
+      box-shadow: 0 12px 28px rgba(36, 17, 21, 0.28);
+      transition: all 0.25s ease;
+    }
+
+    .btn-burgundy:hover {
+      transform: translateY(-2px);
+      filter: brightness(1.08);
+    }
+
+    .btn-outline-ink {
+      background: rgba(255, 255, 255, 0.65);
+      color: var(--ink);
+      border: 1px solid rgba(107, 78, 75, 0.28);
+      transition: all 0.25s ease;
+    }
+
+    .btn-outline-ink:hover:not(:disabled) {
+      background: #ffffff;
+      border-color: rgba(107, 78, 75, 0.48);
+    }
+
+    .btn-outline-ink:disabled {
+      opacity: 0.38;
+      cursor: not-allowed;
+    }
+
+    .main-stage {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .main-stage.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Official Letter Modal */
+    .cert-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: flex-start;
+      justify-content: center;
+      padding: 20px 14px 40px;
+      background: rgba(16, 7, 10, 0.84);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      overflow-y: auto;
+    }
+
+    .cert-modal.show {
+      display: flex;
+      animation: modalFadeIn 0.45s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    @keyframes modalFadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .cert-paper {
+      position: relative;
+      background:
+        radial-gradient(circle at 12% 10%, rgba(230, 198, 139, 0.18), transparent 40%),
+        radial-gradient(circle at 88% 90%, rgba(217, 155, 155, 0.16), transparent 42%),
+        linear-gradient(170deg, #fffdf9 0%, #f9f0e2 52%, #f4e7d4 100%);
+      color: #2f1e1e;
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+      animation: slideFadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    .cert-frame-outer {
+      border: 2.5px solid #b88b4a;
+      border-radius: 10px;
+      padding: 7px;
+      position: relative;
+    }
+
+    .cert-frame-inner {
+      border: 1px solid rgba(184, 139, 74, 0.65);
+      border-radius: 6px;
+      padding: 28px 22px 26px;
+      position: relative;
+    }
+
+    @media (min-width: 640px) {
+      .cert-frame-inner {
+        padding: 40px 44px 36px;
+      }
+    }
+
+    .gold-seal {
+      width: 96px;
+      height: 96px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 32% 28%, #fae7b8 0%, #cfa053 58%, #956926 100%);
+      border: 2px dashed rgba(255, 249, 235, 0.85);
+      box-shadow: 0 10px 22px rgba(149, 105, 38, 0.34), inset 0 2px 6px rgba(255, 255, 255, 0.55);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      color: #361d14;
+      transform: rotate(-8deg);
+    }
+
+    .toast-msg {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translate(-50%, 18px);
+      opacity: 0;
+      pointer-events: none;
+      z-index: 80;
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast-msg.show {
+      opacity: 1;
+      transform: translate(-50%, 0);
+    }
+  </style>
+</head>
+<body>
+  <!-- Ambient Floating Gold Dust & Rose Petals -->
+  <canvas id="ambientCanvas"></canvas>
+
+  <!-- Opening Intro Overlay (ala LumaBooth) -->
+  <div id="introOverlay" class="intro-overlay">
+    <div class="text-center max-w-md w-full">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-white/10 border border-[#e6c68b]/35 text-[11px] font-semibold tracking-[0.22em] uppercase text-[#e6c68b] mb-8">
+        <span>22 Desember 2026</span>
+        <span class="w-1 h-1 rounded-full bg-[#d99b9b]"></span>
+        <span>Hari Ibu</span>
+      </div>
+
+      <!-- Interactive Envelope -->
+      <div id="envelopeTrigger" class="envelope-wrap" role="button" tabindex="0" aria-label="Buka Surat Untuk Ibu">
+        <div class="envelope-body">
+          <div class="envelope-letter">
+            <span class="text-[10px] tracking-[0.22em] uppercase text-[#9c6f52] font-semibold">Khusus Untuk</span>
+            <span class="font-display italic text-3xl text-[#3b1c22] leading-none">Ibu Tersayang</span>
+          </div>
+          <div class="envelope-front"></div>
+        </div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal">R</div>
+      </div>
+
+      <h1 class="font-display text-5xl sm:text-6xl font-normal text-[#fbf5ec] tracking-tight leading-[1.06]">
+        Sepucuk surat kecil<br />
+        <span class="italic text-[#e6c68b]">penuh terima kasih.</span>
+      </h1>
+      <p class="mt-3.5 text-sm sm:text-[15px] text-[#e8d6d0]/80 leading-relaxed px-2">
+        Ketuk amplop atau tombol di bawah ini untuk membaca setiap bagiannya perlahan, satu per satu.
+      </p>
+
+      <div class="mt-8">
+        <button id="openLetterBtn" class="btn-gold px-8 py-4 rounded-full text-sm font-bold tracking-wide inline-flex items-center gap-2.5">
+          <span>Buka Surat Untuk Ibu</span>
+          <span aria-hidden="true">→</span>
+        </button>
+      </div>
+
+      <div id="introLoader" class="intro-loader">
+        <div id="introLoaderBar" class="intro-loader-bar"></div>
+      </div>
+      <p id="introLoadingText" class="mt-3 text-xs tracking-[0.16em] uppercase text-[#e6c68b]/85 opacity-0 transition-opacity duration-300">
+        Membuka surat dari Raffi...
+      </p>
+    </div>
+  </div>
+
+  <!-- Main Interactive Storytelling Stage -->
+  <main id="mainStage" class="main-stage relative z-10 min-h-screen flex flex-col justify-between px-4 sm:px-6 py-6 sm:py-9">
+    <!-- Subtle Top Bar -->
+    <header class="w-full max-w-2xl mx-auto flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <span class="w-9 h-9 rounded-full bg-white/10 border border-[#e6c68b]/40 flex items-center justify-center text-[#e6c68b] text-sm shadow-sm">
+          ✿
+        </span>
+        <div>
+          <p class="text-[11px] font-semibold tracking-[0.18em] uppercase text-[#e6c68b] leading-none">Edisi Hari Ibu</p>
+          <p class="text-xs text-[#e8d6d0]/75 mt-1">22 Desember 2026</p>
+        </div>
+      </div>
+
+      <span id="slideCounter" class="px-3.5 py-1.5 rounded-full bg-white/10 border border-[#e6c68b]/30 text-xs font-semibold text-[#fbf5ec]">
+        1 / 7
+      </span>
+    </header>
+
+    <!-- Center Story Card -->
+    <section class="w-full max-w-2xl mx-auto my-6 sm:my-10">
+      <article class="story-glass rounded-[30px] p-7 sm:p-11 md:p-12 relative overflow-hidden">
+        <div class="absolute -top-20 -right-20 w-52 h-52 rounded-full bg-[#e6c68b]/25 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-20 -left-20 w-52 h-52 rounded-full bg-[#d99b9b]/25 blur-3xl pointer-events-none"></div>
+
+        <!-- Progress Dots -->
+        <div id="progressDots" class="relative z-10 flex items-center justify-center gap-2 mb-8"></div>
+
+        <!-- Dynamic Slide Content -->
+        <div id="slideContent" class="relative z-10 min-h-[275px] sm:min-h-[300px] flex flex-col items-center justify-center text-center"></div>
+
+        <!-- Navigation Buttons -->
+        <div id="navControls" class="relative z-10 mt-9 pt-6 border-t border-[#6b4e4b]/15 flex items-center justify-between gap-3">
+          <button id="prevBtn" class="btn-outline-ink px-5 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 min-w-[118px] justify-center">
+            <span aria-hidden="true">←</span>
+            <span>Kembali</span>
+          </button>
+
+          <button id="nextBtn" class="btn-burgundy px-6 py-3 rounded-2xl text-sm font-semibold inline-flex items-center gap-2 min-w-[144px] justify-center">
+            <span>Lanjut</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </article>
+    </section>
+
+    <!-- Footer Credit -->
+    <footer class="w-full max-w-2xl mx-auto text-center pb-2">
+      <p class="text-xs sm:text-[13px] tracking-wide text-[#e8d6d0]/80">
+        Dibuat dengan penuh cinta oleh <span class="font-semibold text-[#e6c68b]">Raffi</span>
+      </p>
+    </footer>
+  </main>
+
+  <!-- Official Mother's Day Certificate / Letter Modal -->
+  <div id="certModal" class="cert-modal" role="dialog" aria-modal="true" aria-labelledby="certTitle">
+    <div class="w-full max-w-2xl mx-auto">
+      <!-- Top Bar inside Modal -->
+      <div class="flex items-center justify-between mb-4 px-1">
+        <span class="text-xs tracking-[0.18em] uppercase text-[#e6c68b] font-semibold">
+          ✦ Arsip Resmi Hari Ibu 2026
+        </span>
+        <button id="closeCertBtn" class="px-4 py-1.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-xs font-semibold text-[#fbf5ec] transition">
+          Tutup ✕
+        </button>
+      </div>
+
+      <!-- Classic Framed Official Letter Paper -->
+      <div class="cert-paper">
+        <div class="cert-frame-outer">
+          <div class="cert-frame-inner">
+            <!-- Corner Gold Ornaments -->
+            <span class="absolute top-2.5 left-3 text-[#b88b4a] text-sm select-none">❦</span>
+            <span class="absolute top-2.5 right-3 text-[#b88b4a] text-sm select-none transform scale-x-[-1]">❦</span>
+            <span class="absolute bottom-2.5 left-3 text-[#b88b4a] text-sm select-none transform scale-y-[-1]">❦</span>
+            <span class="absolute bottom-2.5 right-3 text-[#b88b4a] text-sm select-none transform scale-[-1]">❦</span>
+
+            <!-- Header -->
+            <div class="text-center border-b border-[#b88b4a]/35 pb-5">
+              <p class="text-[10px] sm:text-[11px] font-bold tracking-[0.26em] uppercase text-[#8f6632]">
+                SURAT UCAPAN RESMI HARI IBU • 22 DESEMBER 2026
+              </p>
+              <h2 id="certTitle" class="font-classic text-3xl sm:text-4xl font-bold text-[#341c20] mt-2 tracking-tight">
+                Piagam Kasih &amp; Terima Kasih
+              </h2>
+              <p class="text-[11px] tracking-[0.14em] uppercase text-[#7b5d4e] mt-2 font-medium">
+                No. Surat: 022/HI-2026/RAFFI
+              </p>
+            </div>
+
+            <!-- Official Body -->
+            <div class="mt-6 space-y-4 text-[14px] sm:text-[15px] leading-[1.82] text-[#3a2525]">
+              <p class="font-classic italic text-lg sm:text-xl text-[#7a3340] text-center">
+                Diberikan dengan penuh hormat dan cinta kepada Ibu Tersayang.
+              </p>
+              <p>
+                Dengan surat resmi ini, saya menyatakan rasa syukur yang tidak terhingga karena telah dibesarkan oleh sosok yang begitu sabar, kuat, dan tulus tanpa pernah meminta balasan.
+              </p>
+              <p>
+                Terima kasih atas setiap doa sunyi yang Ibu langitkan di sepertiga malam, atas lelah yang selalu Ibu sembunyikan di balik senyum hangat, serta atas kasih sayang yang tidak pernah mengenal batas waktu.
+              </p>
+              <p>
+                Semoga di Hari Ibu tahun ini dan di tahun-tahun berikutnya, Ibu senantiasa dikaruniai kesehatan, ketenangan hati, umur panjang yang penuh berkah, dan kebahagiaan yang selalu melimpah.
+              </p>
+            </div>
+
+            <!-- Seal & Signature -->
+            <div class="mt-8 pt-5 border-t border-[#b88b4a]/25 flex flex-col sm:flex-row items-center justify-between gap-6">
+              <div class="gold-seal flex-shrink-0">
+                <span class="text-[10px] font-bold tracking-[0.14em] uppercase">★ Sah ★</span>
+                <span class="font-classic text-sm font-bold leading-tight mt-0.5">100%</span>
+                <span class="text-[9px] font-bold tracking-[0.06em] uppercase leading-tight">Cinta Tulus</span>
+              </div>
+
+              <div class="text-center sm:text-right">
+                <p class="text-xs text-[#6e5047]">Tambun Utara, 22 Desember 2026</p>
+                <p class="text-xs text-[#6e5047] mt-0.5">Dari anakmu yang selalu menyayangimu,</p>
+                <p class="font-display italic text-5xl text-[#3b1c22] leading-none mt-2 mb-1">Raffi</p>
+                <div class="w-40 h-[1.5px] bg-[#b88b4a]/65 mx-auto sm:ml-auto sm:mr-0"></div>
+                <p class="text-[11px] font-semibold tracking-[0.16em] uppercase text-[#7a5837] mt-1.5">Raffi</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friendly Screenshot Note & Save PNG Button -->
+      <div class="mt-5 text-center space-y-3.5 px-2">
+        <p class="text-xs sm:text-[13px] text-[#f3e6d6]/90 leading-relaxed max-w-md mx-auto">
+          Boleh di-SS (Screenshot) atau tekan tombol Simpan di bawah untuk menyimpan foto surat ini
+        </p>
+
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+          <button id="downloadCertBtn" class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2">
+            <span>Simpan Foto Surat Resmi (PNG)</span>
+            <span aria-hidden="true">↓</span>
+          </button>
+          <button id="backToStoryBtn" class="w-full sm:w-auto px-6 py-3.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/20 text-sm font-semibold text-[#fbf5ec] transition">
+            Kembali ke Surat
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toastMsg" class="toast-msg">
+    <div class="px-5 py-3 rounded-full bg-[#241115] border border-[#e6c68b]/50 text-[#fbf5ec] text-sm font-semibold shadow-2xl flex items-center gap-2 whitespace-nowrap">
+      <span>✦</span>
+      <span id="toastText">Foto surat resmi berhasil disimpan!</span>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * 7 Slide Interaktif Surat Hari Ibu (puitis, hangat, dan tidak klise)
+     */
+    const slides = [
+      {
+        eyebrow: "Bagian 01 · Pembuka",
+        icon: "🌸",
+        title: "Untuk Ibu,<br><span class='italic text-[#8f3f4d]'>semesta paling tenang.</span>",
+        body: "Di antara jutaan riuh yang datang dan pergi sepanjang tahun ini, hari ini aku berhenti sejenak. 22 Desember 2026 bukan sekadar tanggal di kalender—ini adalah pengingat bahwa ada satu hati yang selalu meneduhkanku tanpa syarat.",
+        note: "Bacanya perlahan saja ya, Bu."
+      },
+      {
+        eyebrow: "Bagian 02 · Diam yang Kuat",
+        icon: "🕯️",
+        title: "Tentang lelah yang<br><span class='italic text-[#8f3f4d]'>selalu Ibu rapikan sendiri.</span>",
+        body: "Aku tahu, Ibu bukan manusia tanpa letih. Hanya saja Ibu terlalu ahli menyembunyikannya di balik aroma masakan pagi, sapaan lembut saat aku pulang, dan kalimat singkat: 'Ibu tidak apa-apa.' Padahal di situ, ada cinta yang bekerja dalam diam.",
+        note: "Terima kasih sudah sekuat itu untuk kami."
+      },
+      {
+        eyebrow: "Bagian 03 · Doa Tanpa Suara",
+        icon: "🌙",
+        title: "Di setiap langkah baikku,<br><span class='italic text-[#8f3f4d]'>ada doa Ibu di belakangnya.</span>",
+        body: "Banyak hal yang mungkin aku kira berhasil karena usahaku sendiri—padahal aku lupa, di sepertiga malam yang sunyi ada tangan Ibu yang menengadah jauh lebih dulu. Doa Ibu selalu menjadi payung sebelum hujan sempat turun.",
+        note: "Tidak ada perlindungan sehangat doa seorang Ibu."
+      },
+      {
+        eyebrow: "Bagian 04 · Maaf yang Tulus",
+        icon: "🤍",
+        title: "Maaf untuk kata<br><span class='italic text-[#8f3f4d]'>yang kadang terlalu tergesa.</span>",
+        body: "Maafkan aku, Bu, jika terkadang nada bicaraku kurang lembut, jika waktuku terlalu banyak habis di luar, atau jika aku belum pandai membalas seluruh sabar Ibu dengan cara yang paling indah. Aku masih terus belajar menjadi rumah yang juga menenangkan untuk Ibu.",
+        note: "Ibu selalu pantas menerima versi terbaikku."
+      },
+      {
+        eyebrow: "Bagian 05 · Rasa Syukur",
+        icon: "✨",
+        title: "Tumbuh sebagai anak Ibu<br><span class='italic text-[#8f3f4d]'>adalah anugerah terbesar.</span>",
+        body: "Dari Ibu aku belajar bahwa ketulusan tidak perlu diumumkan, dan kebaikan tidak pernah menuntut tepuk tangan. Jika suatu saat aku bisa memilih kembali dari awal di kehidupan mana pun, aku tetap akan memilih lahir di pelukan Ibu.",
+        note: "Bangga sekali bisa memanggilmu 'Ibu'."
+      },
+      {
+        eyebrow: "Bagian 06 · Doa Untuk Ibu",
+        icon: "🌿",
+        title: "Biar waktu berjalan pelan,<br><span class='italic text-[#8f3f4d]'>sehat selalu ya, Bu.</span>",
+        body: "Aku hanya ingin Ibu diberi umur panjang yang penuh berkah, langkah yang ringan, dan hati yang tidak lagi menyimpan cemas. Beri aku lebih banyak waktu agar aku bisa membawa lebih banyak tawa, kabar baik, dan kebahagiaan ke hadapan Ibu.",
+        note: "Tetaplah menjadi cahaya di rumah ini."
+      },
+      {
+        eyebrow: "Penutup · 22 Desember 2026",
+        icon: "📜",
+        title: "Selamat Hari Ibu,<br><span class='italic text-[#8f3f4d]'>Ibu Tersayang.</span>",
+        body: "Sebagai tanda kecil bahwa hari ini istimewa, aku menyiapkan satu surat resmi yang bisa Ibu simpan selamanya. Tekan tombol di bawah untuk melihat dan menyimpannya.",
+        note: "— Dengan penuh cinta, Raffi",
+        isFinal: true
+      }
+    ];
+
+    let currentIndex = 0;
+    let isOpening = false;
+    let toastTimer = null;
+
+    const introOverlay = document.getElementById("introOverlay");
+    const envelopeTrigger = document.getElementById("envelopeTrigger");
+    const openLetterBtn = document.getElementById("openLetterBtn");
+    const introLoader = document.getElementById("introLoader");
+    const introLoaderBar = document.getElementById("introLoaderBar");
+    const introLoadingText = document.getElementById("introLoadingText");
+    const mainStage = document.getElementById("mainStage");
+    const progressDots = document.getElementById("progressDots");
+    const slideContent = document.getElementById("slideContent");
+    const slideCounter = document.getElementById("slideCounter");
+    const prevBtn = document.getElementById("prevBtn");
+    const nextBtn = document.getElementById("nextBtn");
+    const navControls = document.getElementById("navControls");
+
+    const certModal = document.getElementById("certModal");
+    const closeCertBtn = document.getElementById("closeCertBtn");
+    const backToStoryBtn = document.getElementById("backToStoryBtn");
+    const downloadCertBtn = document.getElementById("downloadCertBtn");
+    const toastMsg = document.getElementById("toastMsg");
+    const toastText = document.getElementById("toastText");
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toastMsg.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastMsg.classList.remove("show");
+      }, 3000);
+    }
+
+    /**
+     * Animasi pembuka amplop digital ala LumaBooth
+     */
+    function startOpeningSequence() {
+      if (isOpening) return;
+      isOpening = true;
+
+      envelopeTrigger.classList.add("opening");
+      openLetterBtn.disabled = true;
+      openLetterBtn.style.opacity = "0.78";
+      introLoader.classList.add("show");
+      introLoadingText.style.opacity = "1";
+
+      requestAnimationFrame(() => {
+        introLoaderBar.style.width = "100%";
+      });
+
+      setTimeout(() => {
+        introOverlay.classList.add("hidden-intro");
+        mainStage.classList.add("visible");
+        renderSlide(0);
+      }, 1250);
+    }
+
+    openLetterBtn.addEventListener("click", startOpeningSequence);
+    envelopeTrigger.addEventListener("click", startOpeningSequence);
+    envelopeTrigger.addEventListener("keydown", (e) => {
+      if (e.key === "Enter" || e.key === " ") {
+        e.preventDefault();
+        startOpeningSequence();
+      }
+    });
+
+    function renderDots() {
+      progressDots.innerHTML = slides
+        .map((_, idx) => {
+          const cls = idx === currentIndex ? "active" : idx < currentIndex ? "done" : "";
+          return `<span class="progress-dot ${cls}" aria-hidden="true"></span>`;
+        })
+        .join("");
+    }
+
+    function renderSlide(index) {
+      currentIndex = Math.max(0, Math.min(slides.length - 1, index));
+      const slide = slides[currentIndex];
+
+      slideCounter.textContent = `${currentIndex + 1} / ${slides.length}`;
+      renderDots();
+
+      let finalActions = "";
+      if (slide.isFinal) {
+        finalActions = `
+          <div class="stagger-4 mt-8 flex flex-col sm:flex-row items-center justify-center gap-3 w-full">
+            <button id="openCertBtn" class="btn-gold w-full sm:w-auto px-7 py-3.5 rounded-full text-sm font-bold tracking-wide inline-flex items-center justify-center gap-2">
+              <span>Lihat Surat Resmi Hari Ibu</span>
+              <span aria-hidden="true">📜</span>
+            </button>
+            <button id="restartBtn" class="btn-outline-ink w-full sm:w-auto px-6 py-3.5 rounded-full text-sm font-semibold inline-flex items-center justify-center gap-2">
+              <span aria-hidden="true">↺</span>
+              <span>Ulangi Dari Awal</span>
+            </button>
+          </div>
+        `;
+      }
+
+      slideContent.innerHTML = `
+        <div class="slide-enter w-full flex flex-col items-center">
+          <div class="stagger-1 inline-flex items-center gap-2 px-3.5 py-1 rounded-full bg-[#3b1c22]/8 border border-[#b88b4a]/35 text-[11px] font-semibold tracking-[0.16em] uppercase text-[#7a4b35] mb-5">
+            <span>${slide.icon}</span>
+            <span>${slide.eyebrow}</span>
+          </div>
+
+          <h2 class="stagger-2 font-display ${slide.isFinal ? "text-5xl sm:text-6xl" : "text-4xl sm:text-5xl"} font-normal text-[#2c171b] leading-[1.06] tracking-tight max-w-xl">
+            ${slide.title}
+          </h2>
+
+          <p class="stagger-3 mt-6 text-[15px] sm:text-base text-[#543c39] leading-[1.85] max-w-lg">
+            ${slide.body}
+          </p>
+
+          <p class="stagger-4 mt-6 font-display italic text-2xl text-[#8f3f4d]">
+            ${slide.note}
+          </p>
+
+          ${finalActions}
+        </div>
+      `;
+
+      if (slide.isFinal) {
+        navControls.style.display = "none";
+        document.getElementById("openCertBtn").addEventListener("click", () => {
+          certModal.classList.add("show");
+          document.body.style.overflow = "hidden";
+        });
+        document.getElementById("restartBtn").addEventListener("click", () => {
+          renderSlide(0);
+        });
+      } else {
+        navControls.style.display = "flex";
+        prevBtn.disabled = currentIndex === 0;
+        nextBtn.innerHTML = currentIndex === slides.length - 2
+          ? `<span>Buka Penutup</span><span aria-hidden="true">→</span>`
+          : `<span>Lanjut</span><span aria-hidden="true">→</span>`;
+      }
+    }
+
+    function closeCertModal() {
+      certModal.classList.remove("show");
+      document.body.style.overflow = "";
+    }
+
+    closeCertBtn.addEventListener("click", closeCertModal);
+    backToStoryBtn.addEventListener("click", closeCertModal);
+    certModal.addEventListener("click", (e) => {
+      if (e.target === certModal) closeCertModal();
+    });
+
+    prevBtn.addEventListener("click", () => {
+      if (currentIndex > 0) renderSlide(currentIndex - 1);
+    });
+
+    nextBtn.addEventListener("click", () => {
+      if (currentIndex < slides.length - 1) renderSlide(currentIndex + 1);
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && certModal.classList.contains("show")) {
+        closeCertModal();
+        return;
+      }
+      if (!mainStage.classList.contains("visible") || certModal.classList.contains("show")) return;
+      if (e.key === "ArrowRight" && currentIndex < slides.length - 1) renderSlide(currentIndex + 1);
+      if (e.key === "ArrowLeft" && currentIndex > 0) renderSlide(currentIndex - 1);
+    });
+
+    /**
+     * Native HTML5 Canvas Renderer untuk menyimpan Surat Resmi sebagai PNG resolusi tinggi
+     */
+    function wrapCanvasText(context, text, x, y, maxWidth, lineHeight, align = "left") {
+      context.textAlign = align;
+      const words = text.split(" ");
+      let line = "";
+      let currY = y;
+
+      for (let i = 0; i < words.length; i++) {
+        const testLine = line + words[i] + " ";
+        const metrics = context.measureText(testLine);
+        if (metrics.width > maxWidth && i > 0) {
+          context.fillText(line.trim(), x, currY);
+          line = words[i] + " ";
+          currY += lineHeight;
+        } else {
+          line = testLine;
+        }
+      }
+      context.fillText(line.trim(), x, currY);
+      return currY + lineHeight;
+    }
+
+    async function exportOfficialLetterPNG() {
+      try {
+        if (document.fonts && document.fonts.ready) {
+          await document.fonts.ready;
+        }
+      } catch (err) {
+        // Fallback smoothly if font API unavailable
+      }
+
+      const W = 1200;
+      const H = 1600;
+      const c = document.createElement("canvas");
+      c.width = W;
+      c.height = H;
+      const g = c.getContext("2d");
+
+      // Background warm cream gradient
+      const bg = g.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, "#fffdf9");
+      bg.addColorStop(0.55, "#f9efe0");
+      bg.addColorStop(1, "#f2e2cd");
+      g.fillStyle = bg;
+      g.fillRect(0, 0, W, H);
+
+      // Subtle corner glows
+      const glow1 = g.createRadialGradient(140, 140, 20, 140, 140, 420);
+      glow1.addColorStop(0, "rgba(230, 198, 139, 0.28)");
+      glow1.addColorStop(1, "rgba(230, 198, 139, 0)");
+      g.fillStyle = glow1;
+      g.fillRect(0, 0, W, H);
+
+      const glow2 = g.createRadialGradient(W - 140, H - 140, 20, W - 140, H - 140, 440);
+      glow2.addColorStop(0, "rgba(217, 155, 155, 0.24)");
+      glow2.addColorStop(1, "rgba(217, 155, 155, 0)");
+      g.fillStyle = glow2;
+      g.fillRect(0, 0, W, H);
+
+      // Outer & inner classic gold frames
+      g.strokeStyle = "#b88b4a";
+      g.lineWidth = 8;
+      g.strokeRect(54, 54, W - 108, H - 108);
+
+      g.strokeStyle = "rgba(184, 139, 74, 0.65)";
+      g.lineWidth = 2.5;
+      g.strokeRect(76, 76, W - 152, H - 152);
+
+      // Corner ornaments
+      g.fillStyle = "#b88b4a";
+      g.font = "36px Georgia, serif";
+      g.textAlign = "left";
+      g.fillText("❦", 96, 126);
+      g.textAlign = "right";
+      g.fillText("❦", W - 96, 126);
+      g.textAlign = "left";
+      g.fillText("❦", 96, H - 98);
+      g.textAlign = "right";
+      g.fillText("❦", W - 96, H - 98);
+
+      // Header text
+      g.fillStyle = "#8f6632";
+      g.font = '700 22px "Plus Jakarta Sans", sans-serif';
+      g.textAlign = "center";
+      g.fillText("SURAT UCAPAN RESMI HARI IBU  •  22 DESEMBER 2026", W / 2, 220);
+
+      g.fillStyle = "#341c20";
+      g.font = '700 68px "Playfair Display", Georgia, serif';
+      g.fillText("Piagam Kasih & Terima Kasih", W / 2, 315);
+
+      g.fillStyle = "#7b5d4e";
+      g.font = '600 22px "Plus Jakarta Sans", sans-serif';
+      g.fillText("No. Surat: 022/HI-2026/RAFFI", W / 2, 372);
+
+      // Divider line
+      g.strokeStyle = "rgba(184, 139, 74, 0.5)";
+      g.lineWidth = 2;
+      g.beginPath();
+      g.moveTo(180, 418);
+      g.lineTo(W - 180, 418);
+      g.stroke();
+
+      // Dedication line
+      g.fillStyle = "#7a3340";
+      g.font = 'italic 36px "Playfair Display", Georgia, serif';
+      g.fillText("Diberikan dengan penuh hormat dan cinta kepada Ibu Tersayang.", W / 2, 510);
+
+      // Body paragraphs
+      g.fillStyle = "#3a2525";
+      g.font = '400 29px "Plus Jakarta Sans", sans-serif';
+      const maxTextW = W - 260;
+      let y = 605;
+
+      const p1 = "Dengan surat resmi ini, saya menyatakan rasa syukur yang tidak terhingga karena telah dibesarkan oleh sosok yang begitu sabar, kuat, dan tulus tanpa pernah meminta balasan.";
+      y = wrapCanvasText(g, p1, W / 2, y, maxTextW, 50, "center") + 38;
+
+      const p2 = "Terima kasih atas setiap doa sunyi yang Ibu langitkan di sepertiga malam, atas lelah yang selalu Ibu sembunyikan di balik senyum hangat, serta atas kasih sayang yang tidak pernah mengenal batas waktu.";
+      y = wrapCanvasText(g, p2, W / 2, y, maxTextW, 50, "center") + 38;
+
+      const p3 = "Semoga di Hari Ibu tahun ini dan di tahun-tahun berikutnya, Ibu senantiasa dikaruniai kesehatan, ketenangan hati, umur panjang yang penuh berkah, dan kebahagiaan yang selalu melimpah.";
+      y = wrapCanvasText(g, p3, W / 2, y, maxTextW, 50, "center");
+
+      // Bottom divider
+      g.strokeStyle = "rgba(184, 139, 74, 0.38)";
+      g.lineWidth = 1.8;
+      g.beginPath();
+      g.moveTo(150, 1130);
+      g.lineTo(W - 150, 1130);
+      g.stroke();
+
+      // Gold wax seal on bottom left
+      const sealX = 270;
+      const sealY = 1285;
+      const sealR = 102;
+      g.save();
+      g.translate(sealX, sealY);
+      g.rotate(-0.14);
+
+      const sealGrad = g.createRadialGradient(-28, -28, 12, 0, 0, sealR);
+      sealGrad.addColorStop(0, "#fae7b8");
+      sealGrad.addColorStop(0.58, "#cfa053");
+      sealGrad.addColorStop(1, "#956926");
+      g.fillStyle = sealGrad;
+      g.beginPath();
+      g.arc(0, 0, sealR, 0, Math.PI * 2);
+      g.fill();
+
+      g.setLineDash([10, 7]);
+      g.strokeStyle = "rgba(255, 249, 235, 0.85)";
+      g.lineWidth = 3.5;
+      g.beginPath();
+      g.arc(0, 0, sealR - 14, 0, Math.PI * 2);
+      g.stroke();
+      g.setLineDash([]);
+
+      g.fillStyle = "#361d14";
+      g.textAlign = "center";
+      g.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      g.fillText("★ SAH ★", 0, -24);
+      g.font = '700 34px "Playfair Display", Georgia, serif';
+      g.fillText("100%", 0, 14);
+      g.font = '700 18px "Plus Jakarta Sans", sans-serif';
+      g.fillText("CINTA TULUS", 0, 44);
+      g.restore();
+
+      // Signature on bottom right
+      const sigX = W - 210;
+      g.textAlign = "right";
+      g.fillStyle = "#6e5047";
+      g.font = '400 23px "Plus Jakarta Sans", sans-serif';
+      g.fillText("Tambun Utara, 22 Desember 2026", sigX, 1210);
+      g.fillText("Dari anakmu yang selalu menyayangimu,", sigX, 1246);
+
+      g.fillStyle = "#3b1c22";
+      g.font = 'italic 96px "Instrument Serif", Georgia, serif';
+      g.fillText("Raffi", sigX, 1348);
+
+      g.strokeStyle = "#b88b4a";
+      g.lineWidth = 2.5;
+      g.beginPath();
+      g.moveTo(sigX - 280, 1368);
+      g.lineTo(sigX, 1368);
+      g.stroke();
+
+      g.fillStyle = "#7a5837";
+      g.font = '700 20px "Plus Jakarta Sans", sans-serif';
+      g.fillText("RAFFI", sigX, 1404);
+
+      // Subtle footer inside image
+      g.textAlign = "center";
+      g.fillStyle = "rgba(123, 93, 78, 0.72)";
+      g.font = '500 19px "Plus Jakarta Sans", sans-serif';
+      g.fillText("Dibuat dengan penuh cinta oleh Raffi • Selamat Hari Ibu 2026", W / 2, H - 102);
+
+      // Trigger PNG download
+      const link = document.createElement("a");
+      link.download = "Surat-Resmi-Hari-Ibu-2026-Raffi.png";
+      link.href = c.toDataURL("image/png");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+
+      showToast("Foto Surat Resmi berhasil disimpan (PNG)!");
+    }
+
+    downloadCertBtn.addEventListener("click", exportOfficialLetterPNG);
+
+    /**
+     * Ambient Canvas: Gold Dust & Floating Rose Petals
+     */
+    const canvas = document.getElementById("ambientCanvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+    let particles = [];
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+
+    function createParticle() {
+      const isPetal = Math.random() > 0.45;
+      return {
+        x: Math.random() * width,
+        y: Math.random() * height,
+        size: isPetal ? 5 + Math.random() * 6 : 1.4 + Math.random() * 2.4,
+        speedY: isPetal ? 0.35 + Math.random() * 0.52 : 0.16 + Math.random() * 0.28,
+        speedX: (Math.random() - 0.5) * 0.35,
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.014,
+        swayOffset: Math.random() * Math.PI * 2,
+        isPetal,
+        alpha: isPetal ? 0.24 + Math.random() * 0.28 : 0.32 + Math.random() * 0.42,
+        color: isPetal ? "rgba(217, 155, 155," : "rgba(230, 198, 139,"
+      };
+    }
+
+    function initParticles() {
+      const total = Math.min(52, Math.max(24, Math.floor(window.innerWidth / 26)));
+      particles = Array.from({ length: total }, () => createParticle());
+    }
+
+    function animateAmbient() {
+      ctx.clearRect(0, 0, width, height);
+
+      for (const p of particles) {
+        p.y += p.speedY;
+        p.x += p.speedX + Math.sin(p.y * 0.012 + p.swayOffset) * 0.28;
+        p.angle += p.spin;
+
+        if (p.y > height + 20) {
+          p.y = -16;
+          p.x = Math.random() * width;
+        }
+        if (p.x > width + 20) p.x = -16;
+        if (p.x < -20) p.x = width + 16;
+
+        ctx.save();
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+        ctx.fillStyle = `${p.color} ${p.alpha})`;
+
+        if (p.isPetal) {
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.size * 1.12, p.size * 0.62, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.beginPath();
+          ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      requestAnimationFrame(animateAmbient);
+    }
+
+    window.addEventListener("resize", () => {
+      resizeCanvas();
+      initParticles();
+    });
+
+    window.onload = function () {
+      resizeCanvas();
+      initParticles();
+      animateAmbient();
+    };
+  </script>
+</body>
+</html>
